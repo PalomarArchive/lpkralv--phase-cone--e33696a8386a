@@ -73,6 +73,16 @@ theorem smoothed_explicit_formula_of_proved (hGRH : GRH q) (hZ3 : Paper2.Z3)
       principalWeight q / (x : ℂ) - zeroTerm q x + lineRemainder q δ x :=
   smoothed_explicit_formula hGRH hZ3 (logDerivPrimitiveLocal_of_GRH hGRH) hδ hδ' hx
 
+/-- Under GRH at `q` and Z3, on every line `Re z = δ` with `0 < δ < 1/2` the inverse Mellin
+integrand is integrable for each `x > 0`, so `lineRemainder` is a genuine integral there, and it
+is bounded by a constant times `x ^ (-δ)` on the positive axis. -/
+theorem integrable_and_norm_lineRemainder_le_of_proved (hGRH : GRH q) (hZ3 : Paper2.Z3)
+    {δ : ℝ} (hδ : 0 < δ) (hδ' : δ < 1 / 2) :
+    (∀ x : ℝ, 0 < x → Integrable fun y : ℝ ↦ inverseKernel q x (δ + y * I)) ∧
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ x : ℝ, 0 < x → ‖lineRemainder q δ x‖ ≤ C * x ^ (-δ) :=
+  ⟨fun _ hx ↦ T0HInf.integrable_inverse_kernel hx (f := fun z ↦ Gamma z * D q z)
+    (integrable_Gamma_mul_D_left_of_proved hGRH hZ3 hδ hδ'), norm_lineRemainder_le q δ⟩
+
 theorem exists_norm_smallRemainder_bound_of_proved (hGRH : GRH q) (hZ3 : Paper2.Z3)
     {δ : ℝ} (hδ : 0 < δ) (hδ' : δ < 1 / 2) :
     ∃ C : ℝ, ∀ x ∈ Ioc (0 : ℝ) 1, ‖smallRemainder q x‖ ≤ C * x ^ (-(1 / 2 + δ)) :=

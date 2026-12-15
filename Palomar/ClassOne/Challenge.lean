@@ -583,10 +583,10 @@ and strip Stirling, for any real `y`, `ε > 0` and arbitrary finite set `E ⊆ �
 real `τ` with `τ ≠ y`, `|τ − y| < ε`, `τ ∉ E` and `pairResidue q τ ≠ 0`. -/
 theorem exists_nearby_pairResidue_ne_zero (hGRH : GRH q) (hGap : Paper2.ZLittlewood) (hStir : Phi2HInf.StirlingStrip) (y : ℝ) {ε : ℝ} (hε : 0 < ε) {E : Set ℝ} (hE : E.Finite) :
     ∃ τ : ℝ, τ ≠ y ∧ |τ - y| < ε ∧ τ ∉ E ∧ pairResidue q τ ≠ 0 := by sorry
-/-- Lemma 3.2, vertical remainder bound. For nonzero q and any real δ, the vertical remainder is bounded in norm by C x^(−δ) for a nonnegative C and all x > 0.
-For arbitrary real δ, this bounds the totalized Bochner integral, which is zero when the integrand is not integrable. -/
-theorem norm_lineRemainder_le (q : ℕ) [modulus_nonzero : NeZero q] (δ : ℝ) :
-    ∃ C : ℝ, 0 ≤ C ∧ ∀ x > 0, ‖lineRemainder q δ x‖ ≤ C * x ^ (-δ) := by sorry
+/-- Lemma 3.2, vertical remainder bound. For nonzero q, GRH at q, Z3 and 0 < δ < 1/2, the inverse Mellin integrand on Re z = δ is integrable for every x > 0, and the vertical remainder is bounded in norm by C x^(−δ) for a nonnegative C independent of x and all x > 0. -/
+theorem integrable_and_norm_lineRemainder_le_of_proved (hGRH : GRH q) (hZ3 : Paper2.Z3) {δ : ℝ} (hδ : 0 < δ) (hδ' : δ < 1 / 2) :
+    (∀ x : ℝ, 0 < x → Integrable fun y : ℝ ↦ inverseKernel q x (δ + y * I)) ∧
+    ∃ C : ℝ, 0 ≤ C ∧ ∀ x : ℝ, 0 < x → ‖lineRemainder q δ x‖ ≤ C * x ^ (-δ) := by sorry
 /-- Lemma 3.5, pole exclusions in the boundary proof. For nonzero q and real a,b, only finitely many t ∈ [a,b] give a pole of W at 1 + it. -/
 theorem finite_W_poles_line_Icc (a b : ℝ) :
     {t : ℝ | t ∈ Icc a b ∧ meromorphicOrderAt (W q) (1 + t * I) < 0}.Finite := by sorry

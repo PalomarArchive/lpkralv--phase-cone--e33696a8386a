@@ -30,6 +30,7 @@ public import GoldbachBoundaries.ResidueClass.TwoBoundary
 #print axioms GoldbachBoundaries.ResidueClass.meromorphicOn_phi2Continuation
 #print axioms GoldbachBoundaries.ResidueClass.exists_nearby_pairResidue_ne_zero
 #print axioms GoldbachBoundaries.ResidueClass.norm_lineRemainder_le
+#print axioms GoldbachBoundaries.ResidueClass.integrable_and_norm_lineRemainder_le_of_proved
 #print axioms GoldbachBoundaries.ResidueClass.smoothed_explicit_formula
 #print axioms GoldbachBoundaries.ResidueClass.meromorphic_W
 #print axioms GoldbachBoundaries.ResidueClass.D_eq_primitive_average

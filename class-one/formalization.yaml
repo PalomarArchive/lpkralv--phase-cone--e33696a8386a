@@ -148,6 +148,9 @@ fidelity:
     on Re s ≥ 1. The GRH pole classification in Lemma 3.1 is read jointly from the
     regular-point, pole-order, and primitive nonvanishing clauses and the GRH definition.
     The Dirichlet series identity and primitive nonvanishing also allow q = 1.
+    The remainder clause of Lemma 3.2 includes integrability of the integrand on the line and
+    takes 0 < δ < 1/2, GRH and Z3. Appendix A of the paper instead describes the library lemma
+    norm_lineRemainder_le, which bounds the totalized integral on every vertical line.
     In Lemma 3.5, take the finite exclusion set in the density clause to
     contain the poles of W in a compact ordinate window. The two clauses give avoidance
     of poles in the meromorphic sense. AnalyticAt for the raw totalized value of W at the
@@ -286,13 +289,13 @@ alignment:
       note: >-
         For nonzero q, D is meromorphic on ℂ.
     - source: "Lemma 3.2, vertical remainder bound"
-      lean: "ClassOnePalomar.ResidueClass.norm_lineRemainder_le"
+      lean: "ClassOnePalomar.ResidueClass.integrable_and_norm_lineRemainder_le_of_proved"
       module: "Palomar.ClassOne.Solution"
       status: proved
       note: >-
-        For nonzero q and any real δ, the vertical remainder is bounded in norm by C x^(−δ) for
-        a nonnegative C and all x > 0. For arbitrary real δ, this bounds the totalized Bochner
-        integral, which is zero when the integrand is not integrable.
+        Under nonzero q, GRH at q, Z3 and 0 < δ < 1/2, the inverse Mellin integrand on
+        Re z = δ is integrable for every x > 0, and the vertical remainder is bounded in norm
+        by C x^(−δ) for a nonnegative C independent of x and all x > 0.
     - source: "Lemma 3.2, weight summability"
       lean: "ClassOnePalomar.ResidueClass.summable_norm_gammaWeight"
       module: "Palomar.ClassOne.Solution"

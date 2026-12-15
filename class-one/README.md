@@ -92,7 +92,7 @@ This submission compares declarations representing all 16 numbered results in pa
 | Corollary 2.2 | The cone with squared-logarithm bins | `PhaseCone.sum_bKer_ne_zero_sector_of_poly` |
 | Lemma 2.3 | The cone with integer weights | `Phi2HInf.sum_bKer_ne_zero_hinf` |
 | Lemma 3.1 | Dirichlet series identity, corrected character average, primitive nonvanishing, zero orders, meromorphy and local pole data | `ResidueClass.D_eq_lSeries`, `ResidueClass.D_eq_primitive_average`, `ResidueClass.primitiveL_ne_zero_of_one_le_re` |
-| Lemma 3.2 | Critical-line zero counts, weight summability, heat expansion and vertical remainder bound | `ResidueClass.smoothed_explicit_formula_of_proved`, `ResidueClass.norm_lineRemainder_le` |
+| Lemma 3.2 | Critical-line zero counts, weight summability, heat expansion, and integrability and bound for the vertical remainder | `ResidueClass.smoothed_explicit_formula_of_proved`, `ResidueClass.integrable_and_norm_lineRemainder_le_of_proved` |
 | Proposition 3.3 | Mellin decomposition, meromorphic continuation and pointwise agreement for the binary series | `ResidueClass.Gamma_mul_Phi2_eq_of_proved`, `ResidueClass.meromorphicOn_phi2Continuation_of_proved`, `ResidueClass.eqOn_phi2Continuation_of_proved` |
 | Lemma 3.4 | Gamma-multiplied and divided-by-Gamma right normal limits | `ResidueClass.tendsto_radial_regularPart_of_proved`, `ResidueClass.tendsto_radial_phi2Continuation_of_proved` |
 | Lemma 3.5 | Nearby nonzero atoms outside a finite exclusion set and finiteness of the meromorphic poles of `W` in a compact window | `ResidueClass.exists_nearby_pairResidue_ne_zero`, `ResidueClass.finite_W_poles_line_Icc` |
